@@ -192,4 +192,4 @@ The first demonstrable workflow should be:
 ## Current status
 
 **Current phase:** Phase 0 — Project foundation  
-**Current implementation status:** Planning/documentation baseline. Application code has not yet been scaffolded.
+**Current implementation status:** Initial backend and frontend scaffold committed. Local installation, runtime verification, and frontend/backend integration are still pending.
