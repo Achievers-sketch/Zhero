@@ -1,16 +1,29 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import equipment, health
 from app.core.config import settings
+from app.db.session import Base, engine
+from app.models import Equipment  # noqa: F401 — registers the model with SQLAlchemy
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    # Convenience for local development only. Production will use Alembic migrations.
+    if settings.app_environment == "development":
+        Base.metadata.create_all(bind=engine)
+    yield
+
 
 app = FastAPI(
     title=settings.app_name,
     version="0.1.0",
     description="Intelligent medical equipment maintenance platform API.",
+    lifespan=lifespan,
 )
 
-# Local frontend development origin. Configure explicitly for deployment.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000"],
